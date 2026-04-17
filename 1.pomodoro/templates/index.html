@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <div class="title-bar">
+            <span class="title-text">ポモドーロタイマー</span>
+            <div class="window-controls">
+                <span class="control">―</span>
+                <span class="control">□</span>
+                <span class="control">×</span>
+            </div>
+        </div>
+
+        <div class="timer-section">
+            <p id="phase-label" class="phase-label">作業中</p>
+
+            <div class="timer-ring-container">
+                <svg class="timer-svg" viewBox="0 0 200 200">
+                    <circle class="ring-bg" cx="100" cy="100" r="85"
+                            stroke="#e0e0e0" stroke-width="10" fill="none" />
+                    <circle id="ring-fg" class="ring-fg" cx="100" cy="100" r="85"
+                            stroke="#6C63FF" stroke-width="10" fill="none"
+                            stroke-linecap="round"
+                            transform="rotate(-90 100 100)" />
+                </svg>
+                <div id="timer-display" class="timer-display">25:00</div>
+            </div>
+
+            <div class="buttons">
+                <button id="btn-start" class="btn btn-primary">開始</button>
+                <button id="btn-reset" class="btn btn-outline">リセット</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3 class="stats-title">今日の進捗</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span id="stat-count" class="stat-value">0</span>
+                    <span class="stat-label">完了</span>
+                </div>
+                <div class="stat-item">
+                    <span id="stat-time" class="stat-value">0分</span>
+                    <span class="stat-label">集中時間</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
